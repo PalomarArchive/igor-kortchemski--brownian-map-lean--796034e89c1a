@@ -1,0 +1,32 @@
+name = "brownianMap"
+version = "0.1.0"
+license = "Apache-2.0"
+defaultTargets = ["BrownianMap"]
+requiresModuleSystem = true
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4.git"
+# Mathlib v4.35.0
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[require]]
+name = "bgw"
+git = "https://github.com/igor-kortchemski/random-trees-lean.git"
+# random-trees-lean v1.1.3
+rev = "00c8fa9588371dbdf4b4badb2f446110bf65d920"
+
+[[lean_lib]]
+name = "BrownianMap"
+globs = ["BrownianMap.*"]
+
+# Statement-only file for Comparator: its `sorry`s are deliberate and nothing imports it.
+[[lean_lib]]
+name = "BrownianMapChallenge"
+
+[[lean_lib]]
+name = "BrownianMapSolution"

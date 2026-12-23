@@ -1,0 +1,8 @@
+/.lake/
+**/.lake/
+.DS_Store
+*~
+*.swp
+.vscode/
+.idea/
+__pycache__/

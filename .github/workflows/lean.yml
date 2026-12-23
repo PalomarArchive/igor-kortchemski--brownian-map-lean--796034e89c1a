@@ -1,0 +1,50 @@
+name: Lean CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and check the library
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      # The random-trees dependency is built from source and needs the space.
+      - name: Free disk space
+        uses: jlumbroso/free-disk-space@54081f138730dfa15788a46383842cd2f914a1be # v1.3.1
+        with:
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: false
+          docker-images: true
+          swap-storage: false
+          tool-cache: false
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a
+        with:
+          persist-credentials: false
+      - name: Check that the module map is up to date
+        run: python3 scripts/module_map.py --check
+      - name: Set up Lean and fetch the Mathlib cache
+        uses: leanprover/lean-action@bd5cb0b830eda614ce3fc186d8429b9409b16c47
+        with:
+          auto-config: "false"
+          build: "false"
+          use-mathlib-cache: "true"
+      - name: Check all modules, the examples, the axioms and the docstrings
+        run: python3 scripts/check.py --jobs 2
+      - name: Build the Solution, and the Challenge (its sorries are deliberate holes)
+        run: |
+          lake build --wfail BrownianMapSolution
+          lake build BrownianMapChallenge
+
+# This workflow builds and audits axioms; it does not run Comparator or a Palomar preflight.

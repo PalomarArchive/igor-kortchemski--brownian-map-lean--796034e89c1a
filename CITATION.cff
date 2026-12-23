@@ -1,0 +1,51 @@
+cff-version: 1.2.0
+message: >-
+  To cite the library, cite this repository and the release used; to cite the
+  mathematics, cite the papers listed under references.
+type: software
+title: "The Brownian map in Lean"
+authors:
+  - family-names: Kortchemski
+    given-names: Igor
+version: "0.1.0"
+date-released: 2026-12-24
+license: Apache-2.0
+repository-code: "https://github.com/igor-kortchemski/brownian-map-lean"
+keywords:
+  - Lean 4
+  - Mathlib
+  - formalization
+  - Brownian map
+  - random planar maps
+  - quadrangulations
+  - scaling limits
+abstract: >-
+  Lean 4 library proving that uniform random quadrangulations of the sphere,
+  with rescaled graph distances and the uniform probability measure on their
+  vertices, converge in law to the Brownian map for the
+  Gromov–Hausdorff–Prokhorov topology. Produced with AI assistance; the Lean
+  kernel checks the proofs.
+references:
+  - type: article
+    title: "Uniqueness and universality of the Brownian map"
+    authors:
+      - family-names: Le Gall
+        given-names: Jean-François
+    journal: "The Annals of Probability"
+    volume: 41
+    issue: 4
+    year: 2013
+    start: 2880
+    end: 2960
+    doi: 10.1214/12-AOP792
+  - type: article
+    title: "The Brownian map is the scaling limit of uniform random plane quadrangulations"
+    authors:
+      - family-names: Miermont
+        given-names: Grégory
+    journal: "Acta Mathematica"
+    volume: 210
+    year: 2013
+    start: 319
+    end: 401
+    url: https://arxiv.org/abs/1104.1606

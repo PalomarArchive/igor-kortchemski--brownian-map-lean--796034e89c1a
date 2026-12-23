@@ -1,0 +1,211 @@
+# Metadata of the formalization, schema v0.4.
+version: v0.4
+project:
+  name: The scaling limit of uniform quadrangulations and the Brownian map
+  description: >-
+    Uniform random quadrangulations of the sphere converge in law to the Brownian map, as
+    proved by Le Gall and by Miermont. Consider a uniform rooted quadrangulation with n
+    faces, its set of n + 2 vertices with the graph distance multiplied by (9/(8n))^{1/4},
+    and the uniform probability measure on its vertices. As n tends to infinity, this random
+    compact measured metric space converges in law to the Brownian map, for the
+    Gromov–Hausdorff–Prokhorov topology. The Brownian map is the quotient of [0,1] by
+    D* = 0, with the distance D* and the image of Lebesgue measure. Here e is a standard
+    Brownian excursion; given e, Z is a centred Gaussian process of covariance min_{[s,t]} e;
+    and D*(s,t) is the infimum of the costs of finite chains of times from s to t: a step
+    between two times of the same point of the tree coded by e is free, and any other step
+    from s to t costs Z_s + Z_t − 2 max(m, m'), with m and m' the minima of Z on the two arcs
+    of the circle between s and t. Five further results are compared. The rescaled contour,
+    labels and corner distances of a uniform labelled plane tree with n edges, which with an
+    independent fair sign codes a uniform rooted pointed quadrangulation, converge jointly in
+    law to (e, Z, D*). Subsequential limits in law of these triples exist, and in every such limit (e, Z, D),
+    almost surely D = D*. If U and V are independent uniform times, independent of (e, Z), then
+    D*(U,V) has the law of Z_U − min Z. The law of (e, Z), the labelled Brownian excursion,
+    exists and is unique.
+  authors:
+    - Igor Kortchemski
+  license: Apache-2.0
+  responsible_maintainers:
+    - Igor Kortchemski
+classification:
+  arxiv: [math.PR, math.CO]
+  msc2020: [60D05, 60F17, 05C80]
+sources:
+  - title: Uniqueness and universality of the Brownian map
+    authors: [Jean-François Le Gall]
+    id: arXiv:1105.4842v2
+    type: paper
+    location: https://doi.org/10.1214/12-AOP792
+    relationship: formalizes
+    author_endorsement: not-contacted
+    note: >-
+      Ann. Probab. 41 (2013), 2880–2960. The compared results are Theorem 1.1 for
+      q = 4, with the uniform measures on the vertices added, the subsequential convergence
+      of Theorem 2.3 and Theorem 7.2, for quadrangulations (p = 2), and the first identity
+      of Corollary 7.3. The proof
+      follows the strategy of the paper; several steps are replaced by arguments on finite
+      trees, listed in FORMALIZATION_REPORT.md.
+  - title: The Brownian map is the scaling limit of uniform random plane quadrangulations
+    authors: [Grégory Miermont]
+    id: arXiv:1104.1606
+    type: paper
+    location: https://arxiv.org/abs/1104.1606
+    relationship: background
+    author_endorsement: not-contacted
+    note: Acta Math. 210 (2013), 319–401. An independent proof of the convergence, not followed here.
+  - title: Geodesics in large planar maps and in the Brownian map
+    authors: [Jean-François Le Gall]
+    id: arXiv:0804.3012
+    type: paper
+    location: https://arxiv.org/abs/0804.3012
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: >-
+      Acta Math. 205 (2010), 287–360. Geodesics to the distinguished point are simple
+      geodesics: the deterministic part is kept, the probabilistic part is replaced.
+  - title: The topological structure of scaling limits of large planar maps
+    authors: [Jean-François Le Gall]
+    id: arXiv:math/0607567
+    type: paper
+    location: https://arxiv.org/abs/math/0607567
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Invent. Math. 169 (2007), 621–670. Identification of the points at distance zero,
+      proved here by another argument.
+  - title: Scaling limits of random trees and planar maps
+    authors: [Jean-François Le Gall, Grégory Miermont]
+    id: arXiv:1101.4856
+    type: paper
+    location: https://arxiv.org/abs/1101.4856
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Clay Math. Proc. 15 (2012), 155–211. The labelled Brownian excursion, the convergence
+      of contour and labels, and the Cori–Vauquelin–Schaeffer correspondence.
+  - title: Local scaling limits of quadrangulations rooted on geodesics
+    authors: [Mathieu Mourichoux]
+    id: arXiv:2511.16538
+    type: paper
+    location: https://arxiv.org/abs/2511.16538
+    relationship: background
+    author_endorsement: not-contacted
+    note: The spinal decomposition of a labelled tree at a first hit, Proposition 3.1, is used in the proof.
+related_formalizations:
+  - id: https://github.com/igor-kortchemski/random-trees-lean
+    relationship: builds-on
+    note: >-
+      The random-trees library by Igor Kortchemski (Apache-2.0), a Lake Git dependency
+      pinned at v1.1.3, commit 00c8fa9588371dbdf4b4badb2f446110bf65d920. It supplies plane trees
+      and the convergence of their contours to the Brownian excursion, the coding of
+      maps by mobiles, and the Gromov–Hausdorff–Prokhorov space. The Challenge restates
+      the definitions it needs with Mathlib imports only.
+status:
+  scope: >-
+    Compared, as listed in comparator.json and restated in BrownianMapChallenge.lean with
+    Mathlib imports only: BrownianMap.uniformQuadrangulation_tendsto_ghp,
+    BrownianMap.tendsto_codingTripleLaw, BrownianMap.exists_tendsto_codingTripleLaw,
+    BrownianMap.quadrangulation_limit_eq_dStar, BrownianMap.dStar_twoPoint_law and
+    BrownianMap.existsUnique_isLabelledExcursionLaw. The other names in comparator.json are
+    facts used inside the definitions. Proved in the repository, checked by its build and
+    axiom audit, but not compared: the Cori–Vauquelin–Schaeffer correspondence and the other
+    results listed in FORMALIZATION_REPORT.md. Not formalized: universality, that is, convergence
+    of other models of maps (triangulations, q-angulations with q ≥ 6, Boltzmann maps) to the
+    same limit.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: BrownianMap.uniformQuadrangulation_tendsto_ghp
+      file: BrownianMap/Identification/QuadrangulationLimit.lean
+      comparator_config: comparator.json
+    - declaration: BrownianMap.tendsto_codingTripleLaw
+      file: BrownianMap/Identification/DStarLimit.lean
+      comparator_config: comparator.json
+    - declaration: BrownianMap.exists_tendsto_codingTripleLaw
+      file: BrownianMap/Identification/DStarLimit.lean
+      comparator_config: comparator.json
+    - declaration: BrownianMap.quadrangulation_limit_eq_dStar
+      file: BrownianMap/Identification/DStarLimit.lean
+      comparator_config: comparator.json
+    - declaration: BrownianMap.dStar_twoPoint_law
+      file: BrownianMap/Identification/TwoPointLaw.lean
+      comparator_config: comparator.json
+    - declaration: BrownianMap.existsUnique_isLabelledExcursionLaw
+      file: BrownianMap/Snake/Existence.lean
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [Claude, DeepSeek, Kimi, GPT, Gemini]
+      framework: Claude Code coordinator with Claude subagents, and DeepSeek, Kimi, GPT and Gemini workers
+      tool_setup: >-
+        Lean 4.35.0, Mathlib v4.35.0 and random-trees-lean v1.1.3. Statements were drafted
+        by the coordinator, audited by agents that had not written them, fixed before
+        their proofs and approved by the maintainer. DeepSeek, Kimi and Claude models wrote
+        the proofs; GPT and Gemini models read statements and arguments.
+  notes: >-
+    Produced with AI assistance under the direction of Igor Kortchemski. The arguments that
+    replace steps of the sources were also worked out with AI models before they were
+    formalized. No human line-by-line review of the proofs is claimed.
+fidelity:
+  divergences: >-
+    The convergence theorem is stated for the vertex sets with their uniform probability
+    measures, in the Gromov–Hausdorff–Prokhorov topology; Theorem 1.1 of the source concerns
+    the metric spaces alone. It says that there is a law of the labelled excursion whose
+    Brownian map is the limit; existsUnique_isLabelledExcursionLaw says that this law is the
+    only one. The three theorems on the triples are stated for the graph that a labelled tree codes,
+    on the vertices of the tree and one extra vertex; the Cori–Vauquelin–Schaeffer
+    correspondence, proved in the repository (exists_codingEquiv) and not compared, identifies
+    it with the pointed quadrangulation. The convergence of the triples is not stated as a
+    theorem in the source, where it follows from Theorems 2.3 and 7.2. The two-point law is the
+    first identity of Corollary 7.3, with D*(s_*,U) replaced by its value Z_U − min Z. Brownian
+    excursion means the standard excursion of duration one, defined as the modulus of a
+    three-dimensional Brownian bridge. The proof departs from the sources in the places listed
+    in FORMALIZATION_REPORT.md.
+review:
+  status: agent-reviewed; statements approved by the maintainer; proofs kernel-checked, not human-reviewed
+  reviewers:
+    - Claude, GPT and Gemini agents (statement audits, restatements from the Lean text alone, audits of lemmas)
+  notes: >-
+    The compared statements were audited against the sources by agents that had not
+    written them, restated in words by agents that saw only the Lean text (the convergence
+    theorem in an earlier form), and fixed before their proofs. The maintainer approved them
+    before their proofs, except the convergence theorem, which was fixed on the approval of two
+    independent agent reviewers and approved by the maintainer after its proof. The release notes state the checks completed
+    on the released commit.
+alignment:
+  namespace: BrownianMap
+  statements:
+    - source: Le Gall 2013, Theorem 1.1, q = 4
+      lean: BrownianMap.uniformQuadrangulation_tendsto_ghp
+      module: BrownianMap.Identification.QuadrangulationLimit
+      status: proved
+      note: With the uniform probability measures on the vertices added.
+    - source: Le Gall 2013, Theorems 2.3 and 7.2, p = 2, for the whole sequence
+      lean: BrownianMap.tendsto_codingTripleLaw
+      module: BrownianMap.Identification.DStarLimit
+      status: proved
+      note: Joint convergence in law of contour, labels and corner distances to (e, Z, D*).
+    - source: Le Gall 2013, Theorem 2.3, existence of subsequential limits, p = 2
+      lean: BrownianMap.exists_tendsto_codingTripleLaw
+      module: BrownianMap.Identification.DStarLimit
+      status: proved
+      note: Along every sequence of sizes tending to infinity.
+    - source: Le Gall 2013, Theorem 7.2, p = 2
+      lean: BrownianMap.quadrangulation_limit_eq_dStar
+      module: BrownianMap.Identification.DStarLimit
+      status: proved
+      note: For every subsequential limit in law, almost surely for all pairs of times.
+    - source: Le Gall 2013, Corollary 7.3, first identity
+      lean: BrownianMap.dStar_twoPoint_law
+      module: BrownianMap.Identification.TwoPointLaw
+      status: proved
+      note: Stated with Z_U − min Z in place of D*(s_*,U).
+    - source: Le Gall and Miermont 2012, Section 4.2
+      lean: BrownianMap.existsUnique_isLabelledExcursionLaw
+      module: BrownianMap.Snake.Existence
+      status: proved
+      note: Existence and uniqueness of the joint law of the excursion and its labels.
+acknowledgements: >-
+  Lean, Mathlib, the random-trees library, and the Brownian motion and Kolmogorov extension
+  projects vendored in it.
