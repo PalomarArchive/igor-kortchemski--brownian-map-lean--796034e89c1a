@@ -19,7 +19,10 @@ The library formalizes the quadrangulation case ($q=4$) of LG13, Theorem 1.1, in
 keeps the uniform measure on the vertices, and the results of LG13 on the limit distance that lead
 to it. It does not treat triangulations, $q$-angulations with $q\ge 6$, or Boltzmann maps:
 universality, that is, convergence of other models of maps to the same limit, is not formalized.
-Neither are the topology and the dimension of the Brownian map.
+
+The library also proves results on the Brownian map itself: its Hausdorff dimension, the volume of its
+balls, and its geodesics. Not formalized: that the Brownian map is homeomorphic to the sphere, the
+number of geodesics between exceptional points. No lower bound on the volume of balls is stated.
 
 ## Statements
 
@@ -39,6 +42,37 @@ Neither are the topology and the dimension of the Brownian map.
 | LGM, proof of Corollary 5.6 | `card_vertex_and_injective_pointing` | same | $n+2$ vertices; different pointings give different pointed maps |
 | LGM, Propositions 5.8 and 5.9 | `LabelledTree.dist_none`, `LabelledTree.dist_corner_le`, `LabelledTree.le_dist_corner` | same | radial formula, upper bound, cactus bound |
 
+### Geometry of the Brownian map
+
+Let $(\mathbf e,Z)$ be a labelled Brownian excursion, $M=[0,1]/\lbrace D^*=0\rbrace$ with the distance $D^*$, and
+$\nu$ the image of Lebesgue measure. Each statement holds almost surely in $(\mathbf e,Z)$, for the
+quotient $M$ built from this pair. None is stated for the isometry class of $M$, that is, under the
+law `sphereLaw L`.
+
+| Source | Declaration | Module | Notes |
+| --- | --- | --- | --- |
+| LG07, Theorem 6.1 | `ae_dimH_eq_four` | `Sphere.Dimension` | $\dim_H M=4$ |
+| LG10, Corollary 6.2 | `ae_forall_exists_mass_closedBall_le` | `Sphere.Volume` | for every $\delta\in(0,1)$ there is $C$ with $\nu(\bar B(x,r))\le C r^{4-\delta}$ for all $x\in M$ and $r>0$; the source also bounds the moments of $C$, which is not done here |
+| LG13, Section 2.6 | `ae_hasGeodesics` | `Sphere.Geodesics` | any two points are joined by a geodesic |
+| LG10, Corollary 8.3 (i) | `ae_ae_exists_unique_geodesic` | same | exactly one geodesic from $x$ to $y$, for $\nu\otimes\nu$-almost all $(x,y)$ |
+| LG13, Theorem 2.4 | `ae_isGeodesicBetween_iff_simpleTime` | same | for all $x$ at once, the geodesics from $x$ to the point of least label are exactly the simple geodesics from the times of $x$; LG10, Theorem 1.4, also counts these geodesics, which is not done here |
+
+The sources prove these results for the subsequential limits of rescaled maps. Here they are about
+$D^*$, and follow from results on subsequential limits, some of them listed below, and from $D=D^*$.
+
+### Identification of $D^*$ by the law of one distance
+
+`ae_forall_eq_dStar_of_map_eq` (`Identification.Criterion`) states as a criterion the last step of
+LG13, Section 8.3, the proof of (59). Let $D$ be a random continuous function on $[0,1]^2$, on the
+probability space of $(\mathbf e,Z)$. Suppose that, almost surely for all times, $D(s,u)\le
+D(s,t)+D(t,u)$, $D\le D^\circ$, and $D(s,t)=0$ if $s,t$ code the same point of the tree. Let $U,V$ be
+independent uniform times, with $(U,V)$ independent of $(\mathbf e,Z,D)$. If $D(U,V)$ has the law of
+$Z_U-\min Z$, then almost surely $D=D^*$ on $[0,1]^2$. Symmetry and nonnegativity of $D$ are not
+assumed. This is not a convergence theorem: for another model of maps, the hypotheses would have to be
+proved.
+
+### Results on subsequential limits
+
 The library also proves, for the subsequential limits $(\mathbf e,Z,D)$:
 
 | Result | Declaration | Module |
@@ -56,7 +90,10 @@ The library also proves, for the subsequential limits $(\mathbf e,Z,D)$:
 | $d_{\mathbf e}(s,t)$ | `BGW.ContinuumTrees.Coding.codingDist e s t` | $\mathbf e_s+\mathbf e_t-2\min_{[s,t]}\mathbf e$ |
 | $D^*(s,t)$ | `dStar e z s t` | infimum over finite chains of times; a step costs $0$ when $d_{\mathbf e}=0$ and $D^\circ$ otherwise |
 | Law of $(\mathbf e,Z)$ | `IsLabelledExcursionLaw L` | the first path is the standard Brownian excursion (three-dimensional Bessel bridge); given it, the second is Gaussian, centred, with covariance $\min_{[s,t]}\mathbf e$ |
-| Law of the Brownian map | `sphereLaw L` | the space $[0,1]/\{D^*=0\}$ with the image of Lebesgue measure |
+| Brownian map of a pair $(\mathbf e,Z)$ | `(dStarCode e z).Quotient` | the metric space $M=[0,1]/\lbrace D^*=0\rbrace$; `proj` is the projection of $[0,1]$ and `mass` the image of Lebesgue measure |
+| Geodesic from $x$ to $y$ | `IsGeodesicBetween x y γ` | $\gamma$ is isometric on $[0,d(x,y)]$, with $\gamma(0)=x$ and $\gamma(d(x,y))=y$; its values elsewhere play no role |
+| Simple geodesic from the time $s$ | `simpleTime z s r` | the simple geodesic is $r\mapsto$ `proj (simpleTime z s r)`, for $0\le r\le z_s-\min z$; `simpleTime z s r` is the first time $t\ge s$ with $z_t=z_s-r$ if $z$ takes a value at most $z_s-r$ on $[s,1]$, otherwise the first $t\ge0$ with this label |
+| Law of the Brownian map | `sphereLaw L` | the space $[0,1]/\lbrace D^*=0\rbrace$ with the image of Lebesgue measure |
 | Quadrangulations | `RootedQuadrangulation n` | isomorphism classes of rooted planar maps with $2n$ edges whose faces all have degree $4$, encoded by rotation systems |
 | Law of the rescaled map | `quadrangulationSpaceLaw n` | uniform rooted quadrangulation, as its vertex set with the graph distance times $(9/(8n))^{1/4}$ and the uniform probability measure; $n\ge1$ |
 | Labelled trees | `LabelledTree n` | plane trees with $n$ edges and integer labels, $0$ at the root, varying by at most $1$ along each edge |
@@ -71,6 +108,8 @@ Points to keep in mind:
   quadrangulation that the tree codes; no declaration restates
   `quadrangulation_limit_eq_dStar` in terms of pointed quadrangulations.
 - The limit forgets the root and the distinguished point.
+- The statements on the geometry are about every law $L$ with `IsLabelledExcursionLaw L`; by
+  `existsUnique_isLabelledExcursionLaw` there is exactly one.
 - The sign `true` in `exists_codingEquiv` orients the root edge away from the root of the tree,
   which is $\epsilon=-1$ in LGM. This does not matter for a fair sign.
 
@@ -114,8 +153,10 @@ kept for reuse. The [module map](docs/MODULES.md) lists every module.
   with every definition that they reach, importing only Mathlib. The script checks that these
   statements and definitions are those of the library, and replays the exported proofs in
   `leanchecker` and NanoDa.
+- The same script, with `--config comparator-geometry.json`: `BrownianMapGeometryChallenge.lean`
+  restates in the same way the five theorems on the geometry and `ae_forall_eq_dStar_of_map_eq`.
 - The other results, `exists_codingEquiv` among them, are checked by the build and the axiom audit,
-  not by this comparison.
+  not by these comparisons.
 
 The release notes state which checks were completed on each released commit.
 
@@ -125,12 +166,14 @@ The code and documentation were produced in December 2026 with AI assistance, un
 Igor Kortchemski. Claude Code (Claude models) coordinated the work, wrote the plan, the statements
 and some proofs. Most proofs were written by DeepSeek models, others by Kimi models.
 
-- **Statements.** The 17 main statements were audited against the sources by agents that had not
+- **Statements.** The 17 main statements of version 0.1.0 were audited against the sources by agents that had not
   written them, and restated in words by agents that saw only the Lean text (the convergence theorem
   in an earlier form). Agents enumerated small cases to test the finite statements. The maintainer
   approved the statements, which were then fixed; the proofs were checked against the fixed text. The
   convergence theorem was fixed on the approval of two independent agent reviewers, from two model
-  families; the maintainer approved it after its proof.
+  families; the maintainer approved it after its proof. The six statements added in version 0.2.0 went
+  through the same steps, audited by agents of two model families and approved by the maintainer before
+  their proofs, which Claude models wrote.
 - **Arguments.** The arguments that replace steps of the sources were first written on paper with
   Claude, GPT and Gemini models, read by a model other than the author's, and corrected where
   a reader found an error. The formal proof does not rest on these texts.

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Run local comparison and kernel replay diagnostics, without a Linux sandbox.
 
-Usage: python3 -I scripts/local_compare.py OUTPUT [--reuse-solution PREVIOUS_OUTPUT]
+Usage: python3 -I scripts/local_compare.py OUTPUT [--config comparator.json]
+           [--reuse-solution PREVIOUS_OUTPUT]
 Reuse requires identical recorded proof sources, configuration and toolchain;
 only the Challenge module may have changed. Comparison and kernel replay run afresh.
 This does not dispatch CI, publish, submit, or produce an official Palomar report.
@@ -31,6 +32,7 @@ def digest(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output')
+    parser.add_argument('--config', default='comparator.json', help='configuration file at the root')
     parser.add_argument('--reuse-solution', type=Path)
     args = parser.parse_args()
     out = Path(args.output).resolve()
@@ -40,13 +42,13 @@ def main():
     if any(out.iterdir()):
         raise SystemExit('Refusing a nonempty output directory.')
     os.chdir(ROOT)
-    config_path = ROOT / 'comparator.json'
+    config_path = ROOT / args.config
     config = json.loads(config_path.read_text())
     source_paths = subprocess.check_output(
         ['git', 'ls-files', '--cached', '--others', '--exclude-standard', '-z']).decode().split('\0')
     checked_paths = sorted({p for p in source_paths if p and (p.endswith('.lean') or
-        p in ['comparator.json', 'lakefile.toml', 'lake-manifest.json', 'lean-toolchain'])})
-    evidence = {'official_palomar_report': False, 'status': 'running',
+        p in [args.config, 'lakefile.toml', 'lake-manifest.json', 'lean-toolchain'])})
+    evidence = {'official_palomar_report': False, 'status': 'running', 'config': args.config,
                 'base_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
                 'git_status': subprocess.check_output(['git', 'status', '--porcelain'], text=True),
                 'toolchain': (ROOT / 'lean-toolchain').read_text().strip(),

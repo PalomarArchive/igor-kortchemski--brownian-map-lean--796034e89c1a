@@ -12,6 +12,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 FOLDERS = {
     "Identification": "Main statements; the limit distance is the chain distance.",
+    "Sphere": "The Brownian sphere: dimension, volume of balls, geodesics.",
     "Snake": "The labelled Brownian excursion, and limits of contour and labels.",
     "Limits": "Limits of the distances of uniform trees, and of the spaces.",
     "Geodesics": "Geodesics in the limits, slices, and the count of slow points.",

@@ -34,12 +34,15 @@ public import BrownianMap.Geometry.GeodesicQuotient
 public import BrownianMap.Geometry.GeodesicSpace
 public import BrownianMap.Geometry.NonCrossingWalks
 public import BrownianMap.Geometry.PseudometricCode
+public import BrownianMap.Geometry.SimpleGeodesic
 public import BrownianMap.Geometry.TreeArc
 public import BrownianMap.Geometry.TreePath
 public import BrownianMap.Identification.ChainLimit
 public import BrownianMap.Identification.ComparisonLaws
+public import BrownianMap.Identification.Criterion
 public import BrownianMap.Identification.DStarLimit
 public import BrownianMap.Identification.DistanceArray
+public import BrownianMap.Identification.EqualityInLaw
 public import BrownianMap.Identification.IdentificationLemma
 public import BrownianMap.Identification.LimitCode
 public import BrownianMap.Identification.MaximalDistance
@@ -204,6 +207,13 @@ public import BrownianMap.Snake.UniqueMinimum
 public import BrownianMap.Snake.UniqueMinimumTime
 public import BrownianMap.Snake.UpperMass
 public import BrownianMap.Snake.VolumeNearMinimum
+public import BrownianMap.Sphere.Dimension
+public import BrownianMap.Sphere.DimensionBounds
+public import BrownianMap.Sphere.Geodesics
+public import BrownianMap.Sphere.SimpleGeodesicPath
+public import BrownianMap.Sphere.Transfer
+public import BrownianMap.Sphere.UniqueGeodesic
+public import BrownianMap.Sphere.Volume
 
 /-!
 # The Brownian map as the scaling limit of uniform quadrangulations
@@ -216,6 +226,12 @@ statements are in
 * `BrownianMap.Identification.DStarLimit`: the limit distance is the chain distance `dStar`;
 * `BrownianMap.Identification.TwoPointLaw`: the law of the distance between two uniform points, and
   the zero set of `dStar`;
+* `BrownianMap.Sphere.Dimension`: the Hausdorff dimension of the Brownian sphere is `4`;
+* `BrownianMap.Sphere.Volume`: the volume of the balls of the Brownian sphere;
+* `BrownianMap.Sphere.Geodesics`: the Brownian sphere is a geodesic space, two typical points are
+  joined by one geodesic, and the geodesics to the point of least label are the simple geodesics;
+* `BrownianMap.Identification.Criterion`: identification of `dStar` by the law of its value at two
+  uniform times;
 * `BrownianMap.Snake.Existence`: the labelled Brownian excursion exists and its law is unique;
 * `BrownianMap.Quadrangulations.Correspondence`: the Cori--Vauquelin--Schaeffer correspondence.
 -/

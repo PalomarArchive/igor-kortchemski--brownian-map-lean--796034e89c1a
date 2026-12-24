@@ -1,5 +1,5 @@
 name = "brownianMap"
-version = "0.1.0"
+version = "0.2.0"
 license = "Apache-2.0"
 defaultTargets = ["BrownianMap"]
 requiresModuleSystem = true
@@ -30,3 +30,10 @@ name = "BrownianMapChallenge"
 
 [[lean_lib]]
 name = "BrownianMapSolution"
+
+# Statement-only file for Comparator, on the geometry of the Brownian sphere: same convention.
+[[lean_lib]]
+name = "BrownianMapGeometryChallenge"
+
+[[lean_lib]]
+name = "BrownianMapGeometrySolution"

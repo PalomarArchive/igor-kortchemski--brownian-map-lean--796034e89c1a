@@ -7,7 +7,7 @@ title: "The Brownian map in Lean"
 authors:
   - family-names: Kortchemski
     given-names: Igor
-version: "0.1.0"
+version: "0.2.0"
 date-released: 2026-12-24
 license: Apache-2.0
 repository-code: "https://github.com/igor-kortchemski/brownian-map-lean"
@@ -23,8 +23,11 @@ abstract: >-
   Lean 4 library proving that uniform random quadrangulations of the sphere,
   with rescaled graph distances and the uniform probability measure on their
   vertices, converge in law to the Brownian map for the
-  Gromov–Hausdorff–Prokhorov topology. Produced with AI assistance; the Lean
-  kernel checks the proofs.
+  Gromov–Hausdorff–Prokhorov topology. It also proves that the Hausdorff
+  dimension of the Brownian map is 4, that two typical points are joined by
+  exactly one geodesic, and that the geodesics to the point of least label are
+  the simple geodesics. Produced with AI assistance; the Lean kernel checks the
+  proofs.
 references:
   - type: article
     title: "Uniqueness and universality of the Brownian map"
@@ -38,6 +41,28 @@ references:
     start: 2880
     end: 2960
     doi: 10.1214/12-AOP792
+  - type: article
+    title: "Geodesics in large planar maps and in the Brownian map"
+    authors:
+      - family-names: Le Gall
+        given-names: Jean-François
+    journal: "Acta Mathematica"
+    volume: 205
+    year: 2010
+    start: 287
+    end: 360
+    url: https://arxiv.org/abs/0804.3012
+  - type: article
+    title: "The topological structure of scaling limits of large planar maps"
+    authors:
+      - family-names: Le Gall
+        given-names: Jean-François
+    journal: "Inventiones Mathematicae"
+    volume: 169
+    year: 2007
+    start: 621
+    end: 670
+    url: https://arxiv.org/abs/math/0607567
   - type: article
     title: "The Brownian map is the scaling limit of uniform random plane quadrangulations"
     authors:

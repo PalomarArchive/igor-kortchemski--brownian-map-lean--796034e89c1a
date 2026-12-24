@@ -42,9 +42,9 @@ jobs:
           use-mathlib-cache: "true"
       - name: Check all modules, the examples, the axioms and the docstrings
         run: python3 scripts/check.py --jobs 2
-      - name: Build the Solution, and the Challenge (its sorries are deliberate holes)
+      - name: Build the Solutions, and the Challenges (their sorries are deliberate holes)
         run: |
-          lake build --wfail BrownianMapSolution
-          lake build BrownianMapChallenge
+          lake build --wfail BrownianMapSolution BrownianMapGeometrySolution
+          lake build BrownianMapChallenge BrownianMapGeometryChallenge
 
 # This workflow builds and audits axioms; it does not run Comparator or a Palomar preflight.

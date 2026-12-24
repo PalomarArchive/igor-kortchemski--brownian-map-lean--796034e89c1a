@@ -10,8 +10,10 @@ Main statements; the limit distance is the chain distance.
 | --- | --- |
 | [`Identification.ChainLimit`](../BrownianMap/Identification/ChainLimit.lean) | The limit distance against the chain pseudometric |
 | [`Identification.ComparisonLaws`](../BrownianMap/Identification/ComparisonLaws.lean) | Comparison of ordered random laws |
+| [`Identification.Criterion`](../BrownianMap/Identification/Criterion.lean) | Identification of a random distance by the law of one distance |
 | [`Identification.DStarLimit`](../BrownianMap/Identification/DStarLimit.lean) | The limits of uniform labelled trees with their distances |
 | [`Identification.DistanceArray`](../BrownianMap/Identification/DistanceArray.lean) | Reading a geodesic from an array of distances |
+| [`Identification.EqualityInLaw`](../BrownianMap/Identification/EqualityInLaw.lean) | Equality of ordered random functions |
 | [`Identification.IdentificationLemma`](../BrownianMap/Identification/IdentificationLemma.lean) | The identification lemma |
 | [`Identification.LimitCode`](../BrownianMap/Identification/LimitCode.lean) | Limit codes |
 | [`Identification.MaximalDistance`](../BrownianMap/Identification/MaximalDistance.lean) | Comparison with a larger pseudodistance |
@@ -21,6 +23,20 @@ Main statements; the limit distance is the chain distance.
 | [`Identification.TwoPointLaw`](../BrownianMap/Identification/TwoPointLaw.lean) | The chain pseudometric of the labelled Brownian excursion |
 | [`Identification.UniformLimit`](../BrownianMap/Identification/UniformLimit.lean) | The limits of uniform labelled trees, proofs |
 | [`Identification.ZeroSet`](../BrownianMap/Identification/ZeroSet.lean) | Points at distance zero for a limit code |
+
+## Sphere
+
+The Brownian sphere: dimension, volume of balls, geodesics.
+
+| Module | Content |
+| --- | --- |
+| [`Sphere.Dimension`](../BrownianMap/Sphere/Dimension.lean) | The Hausdorff dimension of the Brownian sphere |
+| [`Sphere.DimensionBounds`](../BrownianMap/Sphere/DimensionBounds.lean) | Hausdorff dimension of a coded space |
+| [`Sphere.Geodesics`](../BrownianMap/Sphere/Geodesics.lean) | Geodesics of the Brownian sphere |
+| [`Sphere.SimpleGeodesicPath`](../BrownianMap/Sphere/SimpleGeodesicPath.lean) | Simple geodesics of the Brownian sphere |
+| [`Sphere.Transfer`](../BrownianMap/Sphere/Transfer.lean) | From limits of uniform trees to the Brownian sphere |
+| [`Sphere.UniqueGeodesic`](../BrownianMap/Sphere/UniqueGeodesic.lean) | One geodesic between almost all pairs of points |
+| [`Sphere.Volume`](../BrownianMap/Sphere/Volume.lean) | Volume of the balls of the Brownian sphere |
 
 ## Snake
 
@@ -230,6 +246,7 @@ Coded trees, the chain distance, geodesics, coded measured spaces.
 | [`Geometry.GeodesicSpace`](../BrownianMap/Geometry/GeodesicSpace.lean) | Geodesics in compact metric spaces |
 | [`Geometry.NonCrossingWalks`](../BrownianMap/Geometry/NonCrossingWalks.lean) | Non-crossing walks |
 | [`Geometry.PseudometricCode`](../BrownianMap/Geometry/PseudometricCode.lean) | Compact measured spaces coded by a pseudometric on the unit interval |
+| [`Geometry.SimpleGeodesic`](../BrownianMap/Geometry/SimpleGeodesic.lean) | Simple geodesics |
 | [`Geometry.TreeArc`](../BrownianMap/Geometry/TreeArc.lean) | Arcs in a coded tree |
 | [`Geometry.TreePath`](../BrownianMap/Geometry/TreePath.lean) | Paths in the tree coded by a continuous function |
 

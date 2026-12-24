@@ -1,4 +1,5 @@
-# Metadata of the formalization, schema v0.4.
+# Metadata of the formalization, schema v0.4, for the results compared by comparator.json.
+# The six results added in version 0.2.0 are compared by comparator-geometry.json: see status.scope.
 version: v0.4
 project:
   name: The scaling limit of uniform quadrangulations and the Brownian map
@@ -61,7 +62,9 @@ sources:
     author_endorsement: not-contacted
     note: >-
       Acta Math. 205 (2010), 287–360. Geodesics to the distinguished point are simple
-      geodesics: the deterministic part is kept, the probabilistic part is replaced.
+      geodesics: the deterministic part is kept, the probabilistic part is replaced. The
+      almost sure bound of Corollary 6.2 and Corollary 8.3 (i) are also proved in the
+      repository, outside comparator.json.
   - title: The topological structure of scaling limits of large planar maps
     authors: [Jean-François Le Gall]
     id: arXiv:math/0607567
@@ -71,7 +74,8 @@ sources:
     author_endorsement: not-contacted
     note: >-
       Invent. Math. 169 (2007), 621–670. Identification of the points at distance zero,
-      proved here by another argument.
+      proved here by another argument. Theorem 6.1, the Hausdorff dimension, is also proved
+      in the repository, outside comparator.json.
   - title: Scaling limits of random trees and planar maps
     authors: [Jean-François Le Gall, Grégory Miermont]
     id: arXiv:1101.4856
@@ -107,8 +111,14 @@ status:
     BrownianMap.quadrangulation_limit_eq_dStar, BrownianMap.dStar_twoPoint_law and
     BrownianMap.existsUnique_isLabelledExcursionLaw. The other names in comparator.json are
     facts used inside the definitions. Proved in the repository, checked by its build and
-    axiom audit, but not compared: the Cori–Vauquelin–Schaeffer correspondence and the other
-    results listed in FORMALIZATION_REPORT.md. Not formalized: universality, that is, convergence
+    axiom audit, but not compared by comparator.json: the Cori–Vauquelin–Schaeffer
+    correspondence, the results on the geometry of the Brownian map and the identification
+    criterion, and the other results listed in FORMALIZATION_REPORT.md. Among them, six
+    are restated in BrownianMapGeometryChallenge.lean and compared by a separate configuration,
+    comparator-geometry.json: BrownianMap.ae_dimH_eq_four,
+    BrownianMap.ae_forall_exists_mass_closedBall_le, BrownianMap.ae_hasGeodesics,
+    BrownianMap.ae_ae_exists_unique_geodesic, BrownianMap.ae_isGeodesicBetween_iff_simpleTime and
+    BrownianMap.ae_forall_eq_dStar_of_map_eq. Not formalized: universality, that is, convergence
     of other models of maps (triangulations, q-angulations with q ≥ 6, Boltzmann maps) to the
     same limit.
   sorry_count: 0
