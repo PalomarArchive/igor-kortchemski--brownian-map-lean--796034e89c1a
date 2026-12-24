@@ -32,10 +32,10 @@ number of geodesics between exceptional points. No lower bound on the volume of 
 | LG13, Theorems 2.3 and 7.2, $p=2$ | `quadrangulation_limit_eq_dStar` | `Identification.DStarLimit` | for every subsequential limit in law, almost surely, for all pairs of times at once |
 | LG13, Theorem 2.3, existence of limits | `exists_tendsto_codingTripleLaw` | same | |
 | LGM, Theorem 4.3 | `tendsto_codingTripleLaw_map_code` | same | joint convergence of contour and labels |
-| Full sequence of triples | `tendsto_codingTripleLaw` | same | limit $(\mathbf e,Z,D^*)$ |
+| Full sequence of triples | `tendsto_codingTripleLaw` | same | limit $(\mathbf e,Z,D^\ast)$ |
 | LG13, Corollary 7.3 | `dStar_twoPoint_law`, `dStar_twoPoint_law_of_map_eq`, `dStar_twoPoint_law_min` | `Identification.TwoPointLaw` | with $Z_U-\min Z$, on any probability space, and with $-\min Z$ |
-| $D^*(s_*,t)=Z_t-\min Z$ | `ae_dStar_eq_sub_of_isMin` | same | for all $t$ and all times $s_*$ of least label |
-| LG07, Theorem 3.4, with $D=D^*$ | `ae_dStar_eq_zero_iff` | same | zero set of $D^*$ |
+| $D^\ast(s_\ast,t)=Z_t-\min Z$ | `ae_dStar_eq_sub_of_isMin` | same | for all $t$ and all times $s_\ast$ of least label |
+| LG07, Theorem 3.4, with $D=D^\ast$ | `ae_dStar_eq_zero_iff` | same | zero set of $D^\ast$ |
 | LGM, Section 4.2 | `existsUnique_isLabelledExcursionLaw` | `Snake.Existence` | existence and uniqueness of the law of the labelled excursion |
 | Companion to LG13, Section 7 | `ae_eq_of_ae_le_of_map_eq` | `Identification.IdentificationLemma` | ordered random functions with the same law at a uniform point are equal; not used in the proof given here |
 | LGM, Theorem 5.5 | `exists_codingEquiv` | `Quadrangulations.Correspondence` | Cori–Vauquelin–Schaeffer correspondence, with the edges, their cyclic order and the distances |
@@ -44,7 +44,7 @@ number of geodesics between exceptional points. No lower bound on the volume of 
 
 ### Geometry of the Brownian map
 
-Let $(\mathbf e,Z)$ be a labelled Brownian excursion, $M=[0,1]/\lbrace D^*=0\rbrace$ with the distance $D^*$, and
+Let $(\mathbf e,Z)$ be a labelled Brownian excursion, $M=[0,1]/\lbrace D^\ast=0\rbrace$ with the distance $D^\ast$, and
 $\nu$ the image of Lebesgue measure. Each statement holds almost surely in $(\mathbf e,Z)$, for the
 quotient $M$ built from this pair. None is stated for the isometry class of $M$, that is, under the
 law `sphereLaw L`.
@@ -58,16 +58,16 @@ law `sphereLaw L`.
 | LG13, Theorem 2.4 | `ae_isGeodesicBetween_iff_simpleTime` | same | for all $x$ at once, the geodesics from $x$ to the point of least label are exactly the simple geodesics from the times of $x$; LG10, Theorem 1.4, also counts these geodesics, which is not done here |
 
 The sources prove these results for the subsequential limits of rescaled maps. Here they are about
-$D^*$, and follow from results on subsequential limits, some of them listed below, and from $D=D^*$.
+$D^\ast$, and follow from results on subsequential limits, some of them listed below, and from $D=D^\ast$.
 
-### Identification of $D^*$ by the law of one distance
+### Identification of $D^\ast$ by the law of one distance
 
 `ae_forall_eq_dStar_of_map_eq` (`Identification.Criterion`) states as a criterion the last step of
 LG13, Section 8.3, the proof of (59). Let $D$ be a random continuous function on $[0,1]^2$, on the
-probability space of $(\mathbf e,Z)$. Suppose that, almost surely for all times, $D(s,u)\le
-D(s,t)+D(t,u)$, $D\le D^\circ$, and $D(s,t)=0$ if $s,t$ code the same point of the tree. Let $U,V$ be
+probability space of $(\mathbf e,Z)$. Suppose that, almost surely for all times,
+$D(s,u)\le D(s,t)+D(t,u)$, $D\le D^\circ$, and $D(s,t)=0$ if $s,t$ code the same point of the tree. Let $U,V$ be
 independent uniform times, with $(U,V)$ independent of $(\mathbf e,Z,D)$. If $D(U,V)$ has the law of
-$Z_U-\min Z$, then almost surely $D=D^*$ on $[0,1]^2$. Symmetry and nonnegativity of $D$ are not
+$Z_U-\min Z$, then almost surely $D=D^\ast$ on $[0,1]^2$. Symmetry and nonnegativity of $D$ are not
 assumed. This is not a convergence theorem: for another model of maps, the hypotheses would have to be
 proved.
 
@@ -88,12 +88,12 @@ The library also proves, for the subsequential limits $(\mathbf e,Z,D)$:
 | --- | --- | --- |
 | $D^\circ(s,t)$ | `cyclicCost z s t` | $z_s+z_t-2\max(\min_{[s,t]}z,\min_{[0,s]\cup[t,1]}z)$ for $s\le t$, extended by symmetry |
 | $d_{\mathbf e}(s,t)$ | `BGW.ContinuumTrees.Coding.codingDist e s t` | $\mathbf e_s+\mathbf e_t-2\min_{[s,t]}\mathbf e$ |
-| $D^*(s,t)$ | `dStar e z s t` | infimum over finite chains of times; a step costs $0$ when $d_{\mathbf e}=0$ and $D^\circ$ otherwise |
+| $D^\ast(s,t)$ | `dStar e z s t` | infimum over finite chains of times; a step costs $0$ when $d_{\mathbf e}=0$ and $D^\circ$ otherwise |
 | Law of $(\mathbf e,Z)$ | `IsLabelledExcursionLaw L` | the first path is the standard Brownian excursion (three-dimensional Bessel bridge); given it, the second is Gaussian, centred, with covariance $\min_{[s,t]}\mathbf e$ |
-| Brownian map of a pair $(\mathbf e,Z)$ | `(dStarCode e z).Quotient` | the metric space $M=[0,1]/\lbrace D^*=0\rbrace$; `proj` is the projection of $[0,1]$ and `mass` the image of Lebesgue measure |
+| Brownian map of a pair $(\mathbf e,Z)$ | `(dStarCode e z).Quotient` | the metric space $M=[0,1]/\lbrace D^\ast=0\rbrace$; `proj` is the projection of $[0,1]$ and `mass` the image of Lebesgue measure |
 | Geodesic from $x$ to $y$ | `IsGeodesicBetween x y γ` | $\gamma$ is isometric on $[0,d(x,y)]$, with $\gamma(0)=x$ and $\gamma(d(x,y))=y$; its values elsewhere play no role |
 | Simple geodesic from the time $s$ | `simpleTime z s r` | the simple geodesic is $r\mapsto$ `proj (simpleTime z s r)`, for $0\le r\le z_s-\min z$; `simpleTime z s r` is the first time $t\ge s$ with $z_t=z_s-r$ if $z$ takes a value at most $z_s-r$ on $[s,1]$, otherwise the first $t\ge0$ with this label |
-| Law of the Brownian map | `sphereLaw L` | the space $[0,1]/\lbrace D^*=0\rbrace$ with the image of Lebesgue measure |
+| Law of the Brownian map | `sphereLaw L` | the space $[0,1]/\lbrace D^\ast=0\rbrace$ with the image of Lebesgue measure |
 | Quadrangulations | `RootedQuadrangulation n` | isomorphism classes of rooted planar maps with $2n$ edges whose faces all have degree $4$, encoded by rotation systems |
 | Law of the rescaled map | `quadrangulationSpaceLaw n` | uniform rooted quadrangulation, as its vertex set with the graph distance times $(9/(8n))^{1/4}$ and the uniform probability measure; $n\ge1$ |
 | Labelled trees | `LabelledTree n` | plane trees with $n$ edges and integer labels, $0$ at the root, varying by at most $1$ along each edge |
@@ -115,8 +115,8 @@ Points to keep in mind:
 
 ## Where the proof departs from the sources
 
-The strategy is that of LG13: take a subsequential limit $D$, note that $D\le D^*$, and show that
-$D$ and $D^*$ agree along geodesics between typical points except on few short steps. The main
+The strategy is that of LG13: take a subsequential limit $D$, note that $D\le D^\ast$, and show that
+$D$ and $D^\ast$ agree along geodesics between typical points except on few short steps. The main
 differences are the following.
 
 | Source | Here | Modules |
@@ -126,7 +126,7 @@ differences are the following.
 | LG13, Lemmas 5.3 and 7.1: points where the distance decreases at full speed | barriers on both sides of a geodesic in finite trees; only an inequality between distances passes to the limit | `Quadrangulations.TwoBarriers`, `Quadrangulations.SlowTrees`, `Geodesics.SlowCount` |
 | LG10, Sections 5 and 6: a typical minimal geodesic avoids the skeleton, by an estimate on trees with positive labels | comparison of a uniform tree with the tree without a grafted part; the deterministic part of LG10 is kept | `Limits.RemovalLaw`, `Geodesics.NoJump`, `Geodesics.RadialUnique` |
 | LG07, Theorem 3.4: points at distance $0$ | separation of walks by two corners of a finite tree | `Limits.Separation`, `Identification.ZeroSet` |
-| LG13, Theorem 7.2: end of the proof | $D$ is the largest pseudodistance with the upper bounds satisfied by $D^*$ | `Identification.MaximalDistance`, `Limits.LargestDistance` |
+| LG13, Theorem 7.2: end of the proof | $D$ is the largest pseudodistance with the upper bounds satisfied by $D^\ast$ | `Identification.MaximalDistance`, `Limits.LargestDistance` |
 | LG10, Corollary 6.2: volume of balls | moment bounds on finite trees | `Quadrangulations.FreeTreeEstimates`, `Limits.VolumeBall` |
 | LGM, Theorem 4.3 and Section 4.2: tightness, existence of the labelled excursion | moment bounds by counting paths; the excursion is obtained as a limit of uniform trees | `Snake.LabelConvergence`, `Snake.LabelledExcursion` |
 

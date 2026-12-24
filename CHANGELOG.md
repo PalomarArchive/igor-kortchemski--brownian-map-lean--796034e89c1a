@@ -13,7 +13,7 @@ changed, renamed or removed.
 - Geodesics: existence between any two points, `ae_hasGeodesics`; uniqueness between typical points,
   `ae_ae_exists_unique_geodesic`; description of all those to the point of least label,
   `ae_isGeodesicBetween_iff_simpleTime`.
-- Identification of $D^*$ by the law of the distance between two uniform points:
+- Identification of $D^\ast$ by the law of the distance between two uniform points:
   `ae_forall_eq_dStar_of_map_eq`.
 - New definitions `IsGeodesicBetween` and `simpleTime`; new folder `BrownianMap/Sphere`.
 - A second pair of comparison files, `BrownianMapGeometryChallenge.lean` and
@@ -34,7 +34,7 @@ to the comparison with the Challenge.
 - Convergence of uniform quadrangulations, with the uniform measure on their vertices, to the
   Brownian map: `uniformQuadrangulation_tendsto_ghp`.
 - Identification of the limit distance: `quadrangulation_limit_eq_dStar`, `tendsto_codingTripleLaw`.
-- Law of the distance between two uniform points, and zero set of $D^*$: `dStar_twoPoint_law`,
+- Law of the distance between two uniform points, and zero set of $D^\ast$: `dStar_twoPoint_law`,
   `ae_dStar_eq_zero_iff`.
 - Existence and uniqueness of the law of the labelled Brownian excursion:
   `existsUnique_isLabelledExcursionLaw`.

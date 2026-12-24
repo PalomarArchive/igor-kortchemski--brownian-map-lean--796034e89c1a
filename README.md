@@ -33,27 +33,27 @@ $$
 D^\circ(s,t)=Z_s+Z_t-2\max\Bigl(\min_{[s,t]}Z,\ \min_{[0,s]\cup[t,1]}Z\Bigr),
 $$
 
-and $D^\circ(t,s)=D^\circ(s,t)$. Let $D^*(s,t)$ be the infimum of the total costs of the finite chains
+and $D^\circ(t,s)=D^\circ(s,t)$. Let $D^\ast(s,t)$ be the infimum of the total costs of the finite chains
 of times from $s$ to $t$, where a step between two times of the same point of the tree coded by
 $\mathbf e$ is free and any other step costs $D^\circ$. The Brownian map is the quotient of $[0,1]$ by
-$D^*=0$, with the distance $D^*$ and the image of Lebesgue measure.
+$D^\ast=0$, with the distance $D^\ast$ and the image of Lebesgue measure.
 
 ### Convergence and identification of the limit
 
 | Result | Lean | Statement |
 | --- | --- | --- |
 | [LG13], Theorem 1.1, $q=4$, with measures | [`uniformQuadrangulation_tendsto_ghp`](BrownianMap/Identification/QuadrangulationLimit.lean) | the vertex set of a uniform rooted quadrangulation with $n$ faces, with the graph distance times $(9/(8n))^{1/4}$ and the uniform probability measure, converges in law to the Brownian map |
-| [LG13], Theorem 7.2 for $p=2$ | [`quadrangulation_limit_eq_dStar`](BrownianMap/Identification/DStarLimit.lean) | in every subsequential limit $(\mathbf e,Z,D)$ of the rescaled contour, labels and corner distances, almost surely $D=D^*$ on $[0,1]^2$ |
-| Convergence of the triples | [`tendsto_codingTripleLaw`](BrownianMap/Identification/DStarLimit.lean) | the whole sequence of these triples converges in law to $(\mathbf e,Z,D^*)$ |
-| [LG13], Corollary 7.3 | [`dStar_twoPoint_law`](BrownianMap/Identification/TwoPointLaw.lean), [`dStar_twoPoint_law_min`](BrownianMap/Identification/TwoPointLaw.lean) | for uniform times $U,V$, independent of each other and of $(\mathbf e,Z)$, the distance $D^*(U,V)$ has the law of $Z_U-\min Z$ and of $-\min Z$ |
-| Zero set of $D^*$ | [`ae_dStar_eq_zero_iff`](BrownianMap/Identification/TwoPointLaw.lean) | almost surely, $D^*(s,t)=0$ exactly when $D^\circ(s',t')=0$ for some times $s',t'$ of the same points of the tree as $s,t$ |
+| [LG13], Theorem 7.2 for $p=2$ | [`quadrangulation_limit_eq_dStar`](BrownianMap/Identification/DStarLimit.lean) | in every subsequential limit $(\mathbf e,Z,D)$ of the rescaled contour, labels and corner distances, almost surely $D=D^\ast$ on $[0,1]^2$ |
+| Convergence of the triples | [`tendsto_codingTripleLaw`](BrownianMap/Identification/DStarLimit.lean) | the whole sequence of these triples converges in law to $(\mathbf e,Z,D^\ast)$ |
+| [LG13], Corollary 7.3 | [`dStar_twoPoint_law`](BrownianMap/Identification/TwoPointLaw.lean), [`dStar_twoPoint_law_min`](BrownianMap/Identification/TwoPointLaw.lean) | for uniform times $U,V$, independent of each other and of $(\mathbf e,Z)$, the distance $D^\ast(U,V)$ has the law of $Z_U-\min Z$ and of $-\min Z$ |
+| Zero set of $D^\ast$ | [`ae_dStar_eq_zero_iff`](BrownianMap/Identification/TwoPointLaw.lean) | almost surely, $D^\ast(s,t)=0$ exactly when $D^\circ(s',t')=0$ for some times $s',t'$ of the same points of the tree as $s,t$ |
 | Labelled Brownian excursion | [`existsUnique_isLabelledExcursionLaw`](BrownianMap/Snake/Existence.lean) | the law of $(\mathbf e,Z)$ exists and is unique |
 | Cori–Vauquelin–Schaeffer correspondence | [`exists_codingEquiv`](BrownianMap/Quadrangulations/Correspondence.lean) | labelled plane trees with $n\ge 1$ edges and a sign correspond bijectively to rooted pointed quadrangulations with $n$ faces, with the edges, their cyclic order and the distances |
 
 ### Geometry of the Brownian map
 
 Each result holds almost surely in $(\mathbf e,Z)$. The mass is the image of Lebesgue measure. Almost
-surely $Z$ is least at exactly one time, and $x_*$ is the point of this time.
+surely $Z$ is least at exactly one time, and $x_\ast$ is the point of this time.
 
 | Result | Lean | Statement |
 | --- | --- | --- |
@@ -61,7 +61,7 @@ surely $Z$ is least at exactly one time, and $x_*$ is the point of this time.
 | [LG10], Corollary 6.2, almost sure bound | [`ae_forall_exists_mass_closedBall_le`](BrownianMap/Sphere/Volume.lean) | for every $\delta\in(0,1)$ there is a finite $C$ such that every closed ball of radius $r>0$ has mass at most $C r^{4-\delta}$ |
 | [LG13], Section 2.6 | [`ae_hasGeodesics`](BrownianMap/Sphere/Geodesics.lean) | any two points are joined by a geodesic |
 | [LG10], Corollary 8.3 (i) | [`ae_ae_exists_unique_geodesic`](BrownianMap/Sphere/Geodesics.lean) | for almost all pairs of points, for the mass, this geodesic is unique |
-| [LG13], Theorem 2.4 | [`ae_isGeodesicBetween_iff_simpleTime`](BrownianMap/Sphere/Geodesics.lean) | the geodesics from a point $x$ to $x_*$ are exactly the simple geodesics from the times $s$ of $x$: at distance $r\in[0,d(x,x_*)]$ from $x$, the point of the first time at or after $s$, in cyclic order, with label $Z_s-r$ |
+| [LG13], Theorem 2.4 | [`ae_isGeodesicBetween_iff_simpleTime`](BrownianMap/Sphere/Geodesics.lean) | the geodesics from a point $x$ to $x_\ast$ are exactly the simple geodesics from the times $s$ of $x$: at distance $r\in[0,d(x,x_\ast)]$ from $x$, the point of the first time at or after $s$, in cyclic order, with label $Z_s-r$ |
 
 ### An identification criterion
 
@@ -70,7 +70,7 @@ the identification, as in [LG13], Section 8.3. Let $D$ be a random continuous fu
 on the same probability space as $(\mathbf e,Z)$, which almost surely satisfies the triangle
 inequality, is at most $D^\circ$, and vanishes whenever the two times code the same point of the tree. If
 $D(U,V)$ has the law of $Z_U-\min Z$, for uniform times $U,V$ independent of each other and of
-$(\mathbf e,Z,D)$, then almost surely $D=D^*$. The criterion proves no convergence: for another model
+$(\mathbf e,Z,D)$, then almost surely $D=D^\ast$. The criterion proves no convergence: for another model
 of maps, its hypotheses would have to be proved.
 
 All names are in the namespace `BrownianMap`. The [correspondence record](FORMALIZATION_REPORT.md)
@@ -106,7 +106,7 @@ example (L : ProbabilityMeasure (C(I, ℝ) × C(I, ℝ))) (hL : IsLabelledExcurs
   [Volume.lean](BrownianMap/Sphere/Volume.lean) and
   [Geodesics.lean](BrownianMap/Sphere/Geodesics.lean): the geometry of the Brownian map.
 - [Geometry/ChainDistance.lean](BrownianMap/Geometry/ChainDistance.lean) and
-  [Snake/Law.lean](BrownianMap/Snake/Law.lean): $D^*$, the labelled excursion, the Brownian map.
+  [Snake/Law.lean](BrownianMap/Snake/Law.lean): $D^\ast$, the labelled excursion, the Brownian map.
 - [Quadrangulations/Rooted.lean](BrownianMap/Quadrangulations/Rooted.lean) and
   [LabelledTree.lean](BrownianMap/Quadrangulations/LabelledTree.lean): quadrangulations, labelled
   trees and the quadrangulation they code.
